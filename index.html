@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="game-wrapper">
+
+    <header class="game-header">
+      <h1 class="title">🐍 Snake Game</h1>
+      <div class="scoreboard">
+        <div class="score-box">
+          <span class="score-label">Pontuação</span>
+          <span id="score" class="score-value">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label">Recorde</span>
+          <span id="highscore" class="score-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="canvas-container">
+      <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+      <!-- Tela inicial -->
+      <div id="startScreen" class="overlay">
+        <h2>Pronto para jogar?</h2>
+        <p>Use as setas ou <strong>WASD</strong> para mover a cobra.</p>
+        <button id="startBtn" class="btn">Iniciar</button>
+      </div>
+
+      <!-- Tela de Game Over -->
+      <div id="gameOverScreen" class="overlay hidden">
+        <img id="deadHeadImg" class="dead-head-img" alt="" />
+        <h2>Game Over 💀</h2>
+        <p>Sua pontuação: <span id="finalScore">0</span></p>
+        <p id="newRecordMsg" class="new-record hidden">🏆 Novo recorde!</p>
+        <button id="restartBtn" class="btn">Jogar novamente</button>
+      </div>
+
+      <!-- Tela de pausa -->
+      <div id="pauseScreen" class="overlay hidden">
+        <h2>Pausado ⏸️</h2>
+        <p>Pressione <strong>P</strong> ou o botão abaixo para continuar.</p>
+        <button id="resumeBtn" class="btn">Continuar</button>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button id="pauseBtn" class="btn btn-secondary">Pausar</button>
+      <button id="resetBtn" class="btn btn-secondary">Reiniciar</button>
+      <label class="volume-control">
+        🔊
+        <input type="range" id="volumeSlider" min="0" max="100" value="50" />
+      </label>
+    </div>
+
+    <div class="skin-selector" id="skinSelector">
+      <span class="skin-label">Skin da cobra</span>
+      <div class="skin-options">
+        <button class="skin-btn active" data-skin="green" title="Cobra verde">
+          <span class="skin-swatch skin-swatch-green"></span>
+        </button>
+        <button class="skin-btn" data-skin="yellow" title="Cobra amarela">
+          <span class="skin-swatch skin-swatch-yellow"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Controles touch para celular -->
+    <div class="dpad" id="dpad">
+      <button class="dpad-btn dpad-up" data-dir="up">▲</button>
+      <div class="dpad-row">
+        <button class="dpad-btn dpad-left" data-dir="left">◀</button>
+        <button class="dpad-btn dpad-down" data-dir="down">▼</button>
+        <button class="dpad-btn dpad-right" data-dir="right">▶</button>
+      </div>
+    </div>
+
+    <footer class="game-footer">
+      <p>Projeto educacional sem fins lucrativos</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

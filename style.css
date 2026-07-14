@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* Paleta de Cores */
+:root {
+  --bg: #0a0f0a;
+  --panel: #11170f;
+  --panel-border: #223322;
+  --phosphor: #4dff88;
+  --phosphor-dim: #2a9955;
+  --amber: #ffb400;
+  --text-muted: #7a8f7a;
+  --danger: #ff4d4d;
+  --radius: 4px;
+}
+
+/* Principal */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at top, rgba(77, 255, 136, 0.06), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  color: var(--phosphor);
+  font-family: 'VT323', monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.game-wrapper {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Header */
+
+.game-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: var(--phosphor);
+  text-shadow: 0 0 6px var(--phosphor-dim), 0 0 14px rgba(77, 255, 136, 0.35);
+}
+
+.scoreboard {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+.score-box {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.score-value {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.3rem;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 180, 0, 0.5);
+}
+
+/* Canvas */
+
+.canvas-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #050805;
+  border: 2px solid var(--panel-border);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgba(77, 255, 136, 0.1), 0 0 30px rgba(77, 255, 136, 0.08) inset;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 5, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.1rem;
+  color: var(--phosphor);
+  text-shadow: 0 0 8px var(--phosphor-dim);
+}
+
+.overlay p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 260px;
+  line-height: 1.4;
+}
+
+.new-record {
+  color: var(--amber) !important;
+  font-size: 1.2rem !important;
+  text-shadow: 0 0 8px rgba(255, 180, 0, 0.6);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Buttons */
+
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: #05130a;
+  background: var(--phosphor);
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(77, 255, 136, 0.5);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(77, 255, 136, 0.7);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--phosphor);
+  border: 1px solid var(--phosphor-dim);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(77, 255, 136, 0.08);
+  box-shadow: none;
+}
+
+/* Controls */
+
+.controls-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.volume-control input[type="range"] {
+  accent-color: var(--phosphor);
+  width: 90px;
+}
+
+/* Skin */
+
+.skin-selector {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.skin-label {
+  font-size: 1rem;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.skin-options {
+  display: flex;
+  gap: 8px;
+}
+
+.skin-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.skin-btn:hover {
+  transform: translateY(-2px);
+}
+
+.skin-btn.active {
+  border-color: var(--phosphor);
+  box-shadow: 0 0 10px rgba(77, 255, 136, 0.5);
+}
+
+.skin-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: block;
+}
+
+.skin-swatch-green {
+  background: #4dff88;
+  box-shadow: 0 0 8px rgba(77, 255, 136, 0.7);
+}
+
+.skin-swatch-yellow {
+  background: #ffe14d;
+  box-shadow: 0 0 8px rgba(255, 225, 77, 0.7);
+}
+
+/* Game Over */
+
+.dead-head-img {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgba(255, 77, 77, 0.6));
+}
+
+.dead-head-img[src=""],
+.dead-head-img:not([src]) {
+  display: none;
+}
+
+/* D-Pad (controle para mobile)  */
+
+.dpad {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.dpad-row {
+  display: flex;
+  gap: 6px;
+}
+
+.dpad-btn {
+  width: 52px;
+  height: 52px;
+  font-size: 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  color: var(--phosphor);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.dpad-btn:active {
+  background: rgba(77, 255, 136, 0.15);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .dpad {
+    display: flex;
+  }
+}
+
+/* Footer */
+
+.game-footer {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  opacity: 0.7;
+  text-align: center;
+}
+
+/* Responsividade */
+
+@media (max-width: 420px) {
+  .title {
+    font-size: 1.1rem;
+  }
+  .btn {
+    font-size: 0.65rem;
+    padding: 10px 14px;
+  }
+}
